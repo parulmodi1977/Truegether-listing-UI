@@ -45,7 +45,7 @@ function SellerInfoSection() {
               </div>
               <span className="font-semibold text-gray-800">{seller.rating.toFixed(1)} Seller Rating</span>
               <span className="text-gray-300">|</span>
-              <a href="#" className="underline hover:text-emerald-800 font-medium">
+              <a href="#" className="underline hover:text-[#04352A] font-medium">
                 {seller.feedbackCount} Feedback
               </a>
             </div>
@@ -61,7 +61,7 @@ function SellerInfoSection() {
         <div className="flex flex-wrap items-center gap-x-6 gap-y-4 sm:gap-x-8 shrink-0 md:border-l md:border-gray-100 md:pl-6 lg:pl-8">
           {/* Current Listings */}
           <div className="flex items-center gap-3 sm:gap-4">
-            <div className="flex h-11 w-11 sm:h-12 sm:w-12 shrink-0 items-center justify-center rounded-full bg-emerald-50 text-emerald-800">
+            <div className="flex h-11 w-11 sm:h-12 sm:w-12 shrink-0 items-center justify-center rounded-full bg-[#e8f5f3] text-[#10887a]">
               <ShoppingBag size={20} />
             </div>
             <div>
@@ -74,7 +74,7 @@ function SellerInfoSection() {
 
           {/* Items Sold */}
           <div className="flex items-center gap-3 sm:gap-4">
-            <div className="flex h-11 w-11 sm:h-12 sm:w-12 shrink-0 items-center justify-center rounded-full bg-emerald-50 text-emerald-800">
+            <div className="flex h-11 w-11 sm:h-12 sm:w-12 shrink-0 items-center justify-center rounded-full bg-[#e8f5f3] text-[#10887a]">
               <Box size={20} />
             </div>
             <div>
@@ -89,7 +89,7 @@ function SellerInfoSection() {
       <div className="mt-6 flex justify-center">
         <button
           type="button"
-          className="w-full sm:w-auto min-w-[200px] rounded-md border border-emerald-800 px-6 py-2 text-sm font-semibold text-emerald-800 bg-white transition-colors hover:bg-emerald-50 cursor-pointer text-center"
+          className="w-full sm:w-auto min-w-[200px] rounded-md border border-[#04352A] px-6 py-2 text-sm font-semibold text-[#04352A] bg-white transition-colors hover:bg-[#04352A]/5 cursor-pointer text-center"
         >
           View Seller Profile
         </button>

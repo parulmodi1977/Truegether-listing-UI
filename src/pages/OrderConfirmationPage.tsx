@@ -1,5 +1,6 @@
 import { CheckCircle, Package, MapPin, CreditCard, MessageSquare, Hash } from "lucide-react";
 import { product } from "@/data/listing";
+import { useSEO } from "@/hooks/useSEO";
 
 const ORDER = {
   id: "403-8F15FAC2-46D7",
@@ -22,10 +23,47 @@ const ORDER = {
 };
 
 function OrderConfirmationPage() {
+  useSEO({
+    title: "Order Confirmed | TrueGether",
+    description: "Your order has been confirmed. Track your package and contact the seller on TrueGether.",
+    noindex: true,
+  });
+
   const mainImage = product.images[0];
 
   return (
     <div className="bg-gray-50">
+
+      {/* Breadcrumb */}
+      <nav
+        aria-label="Breadcrumb"
+        className="bg-white border-b border-gray-100"
+        itemScope
+        itemType="https://schema.org/BreadcrumbList"
+      >
+        <div className="max-w-[960px] mx-auto px-4 sm:px-6 py-3">
+          <ol className="flex flex-wrap items-center gap-1.5 text-[12px] text-gray-500" style={{ fontFamily: "'Poppins', sans-serif" }}>
+            <li itemProp="itemListElement" itemScope itemType="https://schema.org/ListItem" className="flex items-center gap-1.5">
+              <a href="/" itemProp="item" className="hover:text-[#04352A] transition-colors">
+                <span itemProp="name">Home</span>
+              </a>
+              <meta itemProp="position" content="1" />
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-3 h-3 text-gray-400 shrink-0" aria-hidden="true"><polyline points="9 18 15 12 9 6" /></svg>
+            </li>
+            <li itemProp="itemListElement" itemScope itemType="https://schema.org/ListItem" className="flex items-center gap-1.5">
+              <a href="/" itemProp="item" className="hover:text-[#04352A] transition-colors truncate max-w-[180px] sm:max-w-xs">
+                <span itemProp="name">{product.title}</span>
+              </a>
+              <meta itemProp="position" content="2" />
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-3 h-3 text-gray-400 shrink-0" aria-hidden="true"><polyline points="9 18 15 12 9 6" /></svg>
+            </li>
+            <li itemProp="itemListElement" itemScope itemType="https://schema.org/ListItem">
+              <span itemProp="name" className="font-medium text-gray-900" aria-current="page">Order Confirmed</span>
+              <meta itemProp="position" content="3" />
+            </li>
+          </ol>
+        </div>
+      </nav>
 
       {/* ── HERO ── */}
       <div className="bg-[#04352A] px-4 py-4">
@@ -34,7 +72,7 @@ function OrderConfirmationPage() {
             <CheckCircle size={18} className="text-white" strokeWidth={2.5} />
           </div>
           <div className="flex-1 min-w-0">
-            <h1 className="text-sm font-bold text-white">Order Confirmed!</h1>
+            <h1 className="text-sm font-bold text-white" style={{ fontFamily: "'Poppins', sans-serif" }}>Order Confirmed!</h1>
             <p className="text-xs text-white/60 mt-0.5">A confirmation has been sent to your email.</p>
             <p className="sm:hidden text-[10px] text-white/40 mt-0.5 font-mono tracking-wide">
               {ORDER.date} · {ORDER.id}
@@ -76,12 +114,12 @@ function OrderConfirmationPage() {
             <div className="p-4 sm:p-6">
               <p className="text-xs font-bold text-gray-900 mb-3">Payment method</p>
               <div className="flex items-center gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-50 shrink-0">
-                  <CreditCard size={18} className="text-emerald-700" />
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#e8f5f3] shrink-0">
+                  <CreditCard size={18} className="text-[#10887a]" />
                 </div>
                 <div>
                   <p className="text-sm font-semibold text-gray-800">{ORDER.paymentMethod}</p>
-                  <span className="inline-flex items-center gap-1 mt-0.5 text-[11px] font-semibold text-emerald-600">
+                  <span className="inline-flex items-center gap-1 mt-0.5 text-[11px] font-semibold text-[#10887a]">
                     <CheckCircle size={10} />
                     Payment Confirmed
                   </span>
@@ -104,7 +142,7 @@ function OrderConfirmationPage() {
                 </div>
                 <div className="flex justify-between text-sm">
                   <span className="text-gray-500">Shipping</span>
-                  <span className="font-semibold text-emerald-600">Free</span>
+                  <span className="font-semibold text-[#10887a]">Free</span>
                 </div>
                 <div className="flex justify-between text-sm">
                   <span className="text-gray-500">Sales Tax</span>
@@ -127,7 +165,7 @@ function OrderConfirmationPage() {
 
             {/* Product image */}
             <div className="shrink-0 w-16 h-16 sm:w-24 sm:h-24 rounded-xl border border-gray-100 bg-gray-50 overflow-hidden p-1.5 sm:p-2">
-              <img src={mainImage.src} alt={mainImage.alt} className="w-full h-full object-contain" />
+              <img src={mainImage.src} alt={mainImage.alt} className="w-full h-full object-contain" loading="lazy" decoding="async" width="96" height="96" />
             </div>
 
             {/* Product info */}
@@ -143,7 +181,7 @@ function OrderConfirmationPage() {
                   <span className="text-sm text-gray-400 line-through">${product.oldPrice.toFixed(2)}</span>
                 )}
                 {product.discountPercent && (
-                  <span className="text-[11px] font-bold text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded-full">
+                  <span className="text-[11px] font-bold text-[#0d7368] bg-[#e8f5f3] px-1.5 py-0.5 rounded-full">
                     {product.discountPercent}% off
                   </span>
                 )}
@@ -174,7 +212,7 @@ function OrderConfirmationPage() {
             <div className="shrink-0 hidden sm:flex flex-col w-44">
               <button
                 type="button"
-                className="h-10 rounded-full bg-[#04352A] text-xs font-bold text-white hover:bg-[#032820] transition-colors cursor-pointer shadow-sm flex items-center justify-center gap-2"
+                className="h-10 rounded-full bg-[#10887a] text-xs font-bold text-white hover:bg-[#0d7368] transition-colors cursor-pointer shadow-sm flex items-center justify-center gap-2"
               >
                 <MessageSquare size={13} />
                 Contact Seller
@@ -184,7 +222,7 @@ function OrderConfirmationPage() {
 
           {/* Contact Seller — mobile */}
           <div className="sm:hidden px-4 pb-4">
-            <button type="button" className="w-full h-10 rounded-full bg-[#04352A] text-xs font-bold text-white cursor-pointer flex items-center justify-center gap-2">
+            <button type="button" className="w-full h-10 rounded-full bg-[#10887a] text-xs font-bold text-white cursor-pointer flex items-center justify-center gap-2">
               <MessageSquare size={13} /> Contact Seller
             </button>
           </div>

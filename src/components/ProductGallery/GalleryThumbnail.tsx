@@ -17,7 +17,7 @@ function GalleryThumbnail({ image, isActive, onSelect }: GalleryThumbnailProps) 
         isActive ? "border-[#04352A]" : "border-gray-200 hover:border-gray-300"
       }`}
     >
-      <img src={image.src} alt={image.alt} className="h-full w-full object-cover" />
+      <img src={image.src} alt={image.alt} className="h-full w-full object-cover" loading="lazy" decoding="async" width="40" height="40" />
     </button>
   );
 }

@@ -42,7 +42,7 @@ function CTASection({ onBuyNow, onMakeOffer, onAddToCart, onAskQuestion }: CTASe
         <button
           type="button"
           onClick={onAskQuestion}
-          className="flex h-8 items-center justify-center gap-1.5 w-full rounded-md border border-emerald-800 bg-white text-xs font-semibold text-emerald-800 transition-colors hover:bg-emerald-50 cursor-pointer"
+          className="flex h-8 items-center justify-center gap-1.5 w-full rounded-md border border-[#04352A] bg-white text-xs font-semibold text-[#04352A] transition-colors hover:bg-[#04352A]/5 cursor-pointer"
         >
           <HelpCircle size={14} />
           <span>Ask a question</span>

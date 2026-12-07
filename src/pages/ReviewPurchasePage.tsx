@@ -1,6 +1,7 @@
 import { useState } from "react";
-import { ArrowLeft, ShieldCheck, Lock } from "lucide-react";
+import { ShieldCheck, Lock } from "lucide-react";
 import { product } from "@/data/listing";
+import { useSEO } from "@/hooks/useSEO";
 
 const COUNTRIES = [
   "United States", "United Kingdom", "Australia", "Canada", "Germany",
@@ -35,6 +36,12 @@ interface ReviewPurchasePageProps {
 }
 
 function ReviewPurchasePage({ onBack, onOrderPlaced }: ReviewPurchasePageProps) {
+  useSEO({
+    title: "Review Your Purchase | TrueGether",
+    description: "Review your order details and complete your purchase securely on TrueGether.",
+    noindex: true,
+  });
+
   const [quantity, setQuantity] = useState(1);
   const [country, setCountry] = useState("United States");
   const [selectedShipping, setSelectedShipping] = useState(0);
@@ -62,7 +69,7 @@ function ReviewPurchasePage({ onBack, onOrderPlaced }: ReviewPurchasePageProps) 
         </div>
         <div className="flex items-center justify-between text-xs">
           <span className="text-gray-500">Shipping</span>
-          <span className="font-semibold text-emerald-700">
+          <span className="font-semibold text-[#10887a]">
             {shippingCost === 0 ? "Free" : `$${shippingCost.toFixed(2)}`}
           </span>
         </div>
@@ -73,7 +80,7 @@ function ReviewPurchasePage({ onBack, onOrderPlaced }: ReviewPurchasePageProps) 
         {savings > 0 && (
           <div className="flex items-center justify-between text-xs">
             <span className="text-gray-400">Your Savings</span>
-            <span className="font-semibold text-emerald-700">${savings.toFixed(2)}</span>
+            <span className="font-semibold text-[#10887a]">${savings.toFixed(2)}</span>
           </div>
         )}
       </div>
@@ -102,7 +109,7 @@ function ReviewPurchasePage({ onBack, onOrderPlaced }: ReviewPurchasePageProps) 
       <button
         type="button"
         onClick={onOrderPlaced}
-        className="w-full h-9 md:h-8 rounded-md bg-[#04352A] hover:bg-[#032820] transition-colors flex items-center justify-center gap-1.5 text-white font-semibold text-xs cursor-pointer"
+        className="w-full h-9 md:h-8 rounded-md bg-[#10887a] hover:bg-[#0d7368] transition-colors flex items-center justify-center gap-1.5 text-white font-semibold text-xs cursor-pointer"
       >
         <Lock size={12} />
         <span>Pay with Debit or Credit Card</span>
@@ -113,7 +120,7 @@ function ReviewPurchasePage({ onBack, onOrderPlaced }: ReviewPurchasePageProps) 
       </p>
 
       <div className="flex items-center justify-center gap-1 mt-2 text-[10px] text-gray-400">
-        <ShieldCheck size={11} className="text-emerald-700 shrink-0" />
+        <ShieldCheck size={11} className="text-[#0d7368] shrink-0" />
         <span>Secured by PayPal Buyer Protection</span>
       </div>
     </div>
@@ -121,20 +128,45 @@ function ReviewPurchasePage({ onBack, onOrderPlaced }: ReviewPurchasePageProps) 
 
   return (
     <div className="min-h-screen bg-gray-50">
+
+      {/* Breadcrumb */}
+      <nav
+        aria-label="Breadcrumb"
+        className="bg-white border-b border-gray-100"
+        itemScope
+        itemType="https://schema.org/BreadcrumbList"
+      >
+        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-3">
+          <ol className="flex flex-wrap items-center gap-1.5 text-[12px] text-gray-500" style={{ fontFamily: "'Poppins', sans-serif" }}>
+            <li itemProp="itemListElement" itemScope itemType="https://schema.org/ListItem" className="flex items-center gap-1.5">
+              <a href="/" itemProp="item" className="hover:text-[#04352A] transition-colors" onClick={(e) => { e.preventDefault(); onBack?.(); }}>
+                <span itemProp="name">Home</span>
+              </a>
+              <meta itemProp="position" content="1" />
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-3 h-3 text-gray-400 shrink-0" aria-hidden="true"><polyline points="9 18 15 12 9 6" /></svg>
+            </li>
+            <li itemProp="itemListElement" itemScope itemType="https://schema.org/ListItem" className="flex items-center gap-1.5">
+              <a href="/" itemProp="item" className="hover:text-[#04352A] transition-colors truncate max-w-[180px] sm:max-w-xs" onClick={(e) => { e.preventDefault(); onBack?.(); }}>
+                <span itemProp="name">{product.title}</span>
+              </a>
+              <meta itemProp="position" content="2" />
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-3 h-3 text-gray-400 shrink-0" aria-hidden="true"><polyline points="9 18 15 12 9 6" /></svg>
+            </li>
+            <li itemProp="itemListElement" itemScope itemType="https://schema.org/ListItem">
+              <span itemProp="name" className="font-medium text-gray-900" aria-current="page">Review Purchase</span>
+              <meta itemProp="position" content="3" />
+            </li>
+          </ol>
+        </div>
+      </nav>
+
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-3 md:py-4">
 
-        {/* Back link */}
-        <button
-          type="button"
-          onClick={onBack}
-          className="flex items-center gap-1 text-xs text-gray-400 hover:text-[#04352A] transition-colors mb-2"
-        >
-          <ArrowLeft size={12} />
-          <span>Back to listing</span>
-        </button>
-
         {/* Page heading */}
-        <h1 className="text-sm font-bold text-gray-900 mb-3">
+        <h1
+          className="text-sm font-bold text-gray-900 mb-3"
+          style={{ fontFamily: "'Poppins', sans-serif" }}
+        >
           Please verify item details before proceeding.
         </h1>
 
@@ -161,7 +193,7 @@ function ReviewPurchasePage({ onBack, onOrderPlaced }: ReviewPurchasePageProps) 
                   onClick={onBack}
                   className="shrink-0 w-16 h-16 md:w-14 md:h-14 rounded-lg border border-gray-200 overflow-hidden bg-white cursor-pointer hover:opacity-80 transition-opacity"
                 >
-                  <img src={mainImage.src} alt={mainImage.alt} className="w-full h-full object-contain" />
+                  <img src={mainImage.src} alt={mainImage.alt} className="w-full h-full object-contain" loading="lazy" decoding="async" width="80" height="80" />
                 </button>
                 <div className="flex-1 min-w-0">
                   <button
@@ -182,7 +214,7 @@ function ReviewPurchasePage({ onBack, onOrderPlaced }: ReviewPurchasePageProps) 
                       </span>
                     )}
                     {savings > 0 && (
-                      <span className="text-[10px] text-emerald-700 font-medium">Save ${savings.toFixed(2)}</span>
+                      <span className="text-[10px] text-[#0d7368] font-medium">Save ${savings.toFixed(2)}</span>
                     )}
                   </div>
                 </div>
@@ -258,7 +290,7 @@ function ReviewPurchasePage({ onBack, onOrderPlaced }: ReviewPurchasePageProps) 
                         key={i}
                         onClick={() => setSelectedShipping(i)}
                         className={`cursor-pointer transition-colors border-b border-gray-50 last:border-0 ${
-                          selectedShipping === i ? "bg-emerald-50" : "hover:bg-gray-50"
+                          selectedShipping === i ? "bg-[#e8f5f3]" : "hover:bg-gray-50"
                         }`}
                       >
                         <td className="px-2.5 py-2">

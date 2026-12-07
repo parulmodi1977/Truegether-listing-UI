@@ -15,6 +15,47 @@ import Advertisement from "@/components/Advertisement/AdBanner";
 import QuickFactRow from "@/components/CTASection/QuickFactRow";
 import VariationSelector from "@/components/Variations/VariationSelector";
 import { product } from "@/data/listing";
+import { useSEO } from "@/hooks/useSEO";
+
+const LISTING_SCHEMA = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: product.title,
+    description: product.description,
+    image: product.images.map((i) => i.src),
+    brand: { "@type": "Brand", name: product.specifications["Brand"] ?? "Intertek" },
+    sku: product.id,
+    mpn: product.specifications["MPN"] ?? "",
+    itemCondition: "https://schema.org/UsedCondition",
+    offers: {
+      "@type": "Offer",
+      priceCurrency: product.currency,
+      price: product.price,
+      priceValidUntil: "2027-12-31",
+      availability: "https://schema.org/InStock",
+      url: "https://www.truegether.com/modern-hextra-intertek-desk-lamp/listing.html",
+      seller: { "@type": "Person", name: product.seller.username },
+    },
+    aggregateRating: {
+      "@type": "AggregateRating",
+      ratingValue: product.trustBar.rating,
+      reviewCount: product.trustBar.reviewCount,
+      bestRating: 5,
+      worstRating: 1,
+    },
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: product.breadcrumb.map((crumb, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: crumb.label,
+      item: `https://www.truegether.com${crumb.href}`,
+    })),
+  },
+];
 
 interface ListingDetailsPageProps {
   onBuyNow?: () => void;
@@ -22,6 +63,15 @@ interface ListingDetailsPageProps {
 }
 
 function ListingDetailsPage({ onBuyNow, onAddToCart }: ListingDetailsPageProps) {
+  useSEO({
+    title: `${product.title} | TrueGether`,
+    description: `Buy ${product.title} for $${product.price.toFixed(2)} on TrueGether. ${product.condition} condition. Free shipping available. ${product.trustBar.reviewCount.toLocaleString()} verified buyer reviews.`,
+    keywords: `${product.title}, buy lamp online, desk table lamp, copper lamp marble base, intertek lamp, truegether`,
+    canonical: "https://www.truegether.com/modern-hextra-intertek-desk-lamp/listing.html",
+    ogImage: product.images[0].src,
+    jsonLd: LISTING_SCHEMA,
+  });
+
   const [listingOpen, setListingOpen] = useState(true);
   const [descriptionOpen, setDescriptionOpen] = useState(true);
   const [specsOpen, setSpecsOpen] = useState(true);
@@ -64,21 +114,21 @@ function ListingDetailsPage({ onBuyNow, onAddToCart }: ListingDetailsPageProps) 
         <div className="px-4 mt-3">
           <div className="grid grid-cols-3 gap-2 bg-white border border-gray-100 rounded-xl p-3 shadow-sm text-center">
             <div className="flex flex-col items-center">
-              <div className="flex h-7 w-7 items-center justify-center rounded-full bg-emerald-50 text-emerald-800">
+              <div className="flex h-7 w-7 items-center justify-center rounded-full bg-[#e8f5f3] text-[#10887a]">
                 <Truck size={14} />
               </div>
               <span className="text-[9px] font-bold text-gray-900 mt-1 uppercase tracking-tight">Timely Delivery</span>
               <span className="text-[8px] text-gray-500 font-medium">On all orders</span>
             </div>
             <div className="flex flex-col items-center border-x border-gray-100 px-1">
-              <div className="flex h-7 w-7 items-center justify-center rounded-full bg-emerald-50 text-emerald-800">
+              <div className="flex h-7 w-7 items-center justify-center rounded-full bg-[#e8f5f3] text-[#10887a]">
                 <ShieldCheck size={14} />
               </div>
               <span className="text-[9px] font-bold text-gray-900 mt-1 uppercase tracking-tight">Secure Payments</span>
               <span className="text-[8px] text-gray-500 font-medium">100% protected</span>
             </div>
             <div className="flex flex-col items-center">
-              <div className="flex h-7 w-7 items-center justify-center rounded-full bg-emerald-50 text-emerald-800">
+              <div className="flex h-7 w-7 items-center justify-center rounded-full bg-[#e8f5f3] text-[#10887a]">
                 <Award size={14} />
               </div>
               <span className="text-[9px] font-bold text-gray-900 mt-1 uppercase tracking-tight">100% Satisfaction</span>
@@ -93,7 +143,7 @@ function ListingDetailsPage({ onBuyNow, onAddToCart }: ListingDetailsPageProps) 
           <button
             type="button"
             onClick={() => setCartSheetOpen(true)}
-            className="w-full h-12 bg-[#04352A] hover:bg-[#032820] active:scale-[0.99] rounded-lg text-white font-bold text-sm flex items-center justify-center gap-2 shadow-sm transition-all cursor-pointer"
+            className="w-full h-12 bg-[#10887a] hover:bg-[#0d7368] active:scale-[0.99] rounded-lg text-white font-bold text-sm flex items-center justify-center gap-2 shadow-sm transition-all cursor-pointer"
           >
             <ShoppingCart size={16} />
             <span>ADD TO CART</span>
@@ -102,7 +152,7 @@ function ListingDetailsPage({ onBuyNow, onAddToCart }: ListingDetailsPageProps) 
           <button
             type="button"
             onClick={onBuyNow}
-            className="w-full h-12 border border-[#04352A] hover:bg-emerald-50/50 active:scale-[0.99] rounded-lg text-[#04352A] font-bold text-sm flex items-center justify-center gap-2 shadow-sm transition-all cursor-pointer bg-white"
+            className="w-full h-12 border border-[#04352A] hover:bg-[#04352A]/5 active:scale-[0.99] rounded-lg text-[#04352A] font-bold text-sm flex items-center justify-center gap-2 shadow-sm transition-all cursor-pointer bg-white"
           >
             <span>BUY NOW</span>
           </button>
@@ -111,14 +161,14 @@ function ListingDetailsPage({ onBuyNow, onAddToCart }: ListingDetailsPageProps) 
           <div className="grid grid-cols-2 gap-2.5">
             <button
               type="button"
-              className="h-11 rounded-lg border border-[#04352A] bg-white text-xs font-bold text-[#04352A] flex items-center justify-center gap-1.5 transition-colors hover:bg-emerald-50/50 cursor-pointer"
+              className="h-11 rounded-lg border border-[#04352A] bg-white text-xs font-bold text-[#04352A] flex items-center justify-center gap-1.5 transition-colors hover:bg-[#04352A]/5 cursor-pointer"
             >
               <Tag size={13} />
               <span>MAKE AN OFFER</span>
             </button>
             <button
               type="button"
-              className="h-11 rounded-lg border border-[#04352A] bg-white text-xs font-bold text-[#04352A] flex items-center justify-center gap-1.5 transition-colors hover:bg-emerald-50/50 cursor-pointer"
+              className="h-11 rounded-lg border border-[#04352A] bg-white text-xs font-bold text-[#04352A] flex items-center justify-center gap-1.5 transition-colors hover:bg-[#04352A]/5 cursor-pointer"
             >
               <HelpCircle size={14} />
               <span>ASK A QUESTION</span>
@@ -309,7 +359,7 @@ function ListingDetailsPage({ onBuyNow, onAddToCart }: ListingDetailsPageProps) 
                     </div>
                     <span className="font-semibold text-gray-800">{seller.rating.toFixed(1)} Seller Rating</span>
                     <span className="text-gray-300">|</span>
-                    <a href="#" className="underline hover:text-emerald-800 font-medium">
+                    <a href="#" className="underline hover:text-[#04352A] font-medium">
                       {seller.feedbackCount} Feedback
                     </a>
                   </div>
@@ -325,7 +375,7 @@ function ListingDetailsPage({ onBuyNow, onAddToCart }: ListingDetailsPageProps) 
               <div className="grid grid-cols-2 gap-4 border-t border-gray-50 pt-4">
                 {/* Current Listings */}
                 <div className="flex items-center gap-3">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-emerald-50 text-emerald-800">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#e8f5f3] text-[#10887a]">
                     <ShoppingBag size={18} />
                   </div>
                   <div>
@@ -338,7 +388,7 @@ function ListingDetailsPage({ onBuyNow, onAddToCart }: ListingDetailsPageProps) 
 
                 {/* Items Sold */}
                 <div className="flex items-center gap-3">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-emerald-50 text-emerald-800">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#e8f5f3] text-[#10887a]">
                     <Box size={18} />
                   </div>
                   <div>
@@ -352,7 +402,7 @@ function ListingDetailsPage({ onBuyNow, onAddToCart }: ListingDetailsPageProps) 
               <div className="flex justify-center border-t border-gray-50 pt-4">
                 <button
                   type="button"
-                  className="flex items-center justify-center gap-1.5 w-full rounded-lg border border-emerald-800 py-2.5 text-xs font-bold text-emerald-800 bg-white transition-colors hover:bg-emerald-50 cursor-pointer"
+                  className="flex items-center justify-center gap-1.5 w-full rounded-lg border border-[#04352A] py-2.5 text-xs font-bold text-[#04352A] bg-white transition-colors hover:bg-[#04352A]/5 cursor-pointer"
                 >
                   <Store size={14} />
                   <span>View Seller Profile</span>

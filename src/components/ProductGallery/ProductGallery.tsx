@@ -69,6 +69,10 @@ function ProductGallery({ images = product.images }: ProductGalleryProps) {
                 src={activeImage.src}
                 alt={activeImage.alt}
                 className="w-full h-full object-contain"
+                fetchPriority={activeIndex === 0 ? "high" : "auto"}
+                decoding="async"
+                width="460"
+                height="460"
               />
             </button>
 

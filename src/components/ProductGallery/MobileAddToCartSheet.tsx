@@ -68,7 +68,7 @@ function MobileAddToCartSheet({
         <div className="px-5 pb-8 pt-2 flex flex-col gap-5">
           {/* Success Header */}
           <div className="flex flex-col items-center gap-2 pt-1">
-            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#04352A]">
+            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#10887a]">
               <Check size={20} className="text-white" strokeWidth={3} />
             </div>
             <div className="text-center">
@@ -126,7 +126,7 @@ function MobileAddToCartSheet({
             <button
               type="button"
               onClick={onViewCart}
-              className="h-12 rounded-xl bg-[#04352A] text-sm font-bold text-white transition-all hover:bg-[#032820] active:scale-[0.98] shadow-sm cursor-pointer flex items-center justify-center gap-2"
+              className="h-12 rounded-xl bg-[#10887a] text-sm font-bold text-white transition-all hover:bg-[#0d7368] active:scale-[0.98] shadow-sm cursor-pointer flex items-center justify-center gap-2"
             >
               <ShoppingCart size={15} />
               View Cart

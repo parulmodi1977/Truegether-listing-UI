@@ -47,7 +47,7 @@ function MobileStickyBuyNow({ onBuyNow }: MobileStickyBuyNowProps) {
       <button
         type="button"
         onClick={onBuyNow}
-        className="w-[140px] h-[44px] rounded-lg bg-[#04352A] text-sm font-bold text-white transition-all hover:bg-[#032820] active:scale-[0.98] cursor-pointer"
+        className="w-[140px] h-[44px] rounded-lg bg-[#10887a] text-sm font-bold text-white transition-all hover:bg-[#0d7368] active:scale-[0.98] cursor-pointer"
       >
         Buy Now
       </button>

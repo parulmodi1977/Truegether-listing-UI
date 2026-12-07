@@ -5,15 +5,16 @@ import Footer from "@/components/Footer/Footer.tsx";
 
 interface MainLayoutProps {
   children: ReactNode;
+  onNavigate?: (page: string) => void;
 }
 
-function MainLayout({ children }: MainLayoutProps) {
+function MainLayout({ children, onNavigate }: MainLayoutProps) {
   return (
     <div className="min-h-screen flex flex-col bg-gray-50">
-      <MobileHeader />
-      <Header />
+      <MobileHeader onNavigate={onNavigate} />
+      <Header onNavigate={onNavigate} />
       <main className="flex-1">{children}</main>
-      <Footer />
+      <Footer onNavigate={onNavigate} />
     </div>
   );
 }
