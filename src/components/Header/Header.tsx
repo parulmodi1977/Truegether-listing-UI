@@ -23,7 +23,7 @@ function Header({ onNavigate }: HeaderProps) {
       <div className="bg-gray-50 border-b border-gray-100">
         <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-end gap-0 py-1.5 text-[11px] text-gray-500">
-            <a href="https://www.truegether.com/sell.html" target="_blank" rel="noopener noreferrer"
+            <a href="/sell" onClick={nav("sell")}
               className="px-3 hover:text-[#04352A] transition-colors font-medium">Sell</a>
             <span className="text-gray-300">|</span>
             <a href="/contact" onClick={nav("contact")}

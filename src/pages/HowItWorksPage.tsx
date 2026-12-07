@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useSEO } from "@/hooks/useSEO";
+import Breadcrumb from "@/components/Breadcrumb/Breadcrumb";
 
 const poppins = { fontFamily: "'Poppins', sans-serif" } as const;
 
@@ -59,13 +60,14 @@ const SCHEMA = [
 const NAV_LINKS = [
   { label: "Home",                             href: "/",          page: "listing" },
   { label: "How it works",                     href: "/how-it-works", page: "how-it-works", current: true },
-  { label: "Sell on TrueGether",               href: "https://www.truegether.com/sellontruegether.html" },
+  { label: "Sell on TrueGether",               href: "/sell",         page: "sell" },
   { label: "About Us",                         href: "/about",      page: "about" },
   { label: "Pricing",                          href: "/pricing",   page: "pricing" },
-  { label: "Bulk Upload using Inventory File", href: "https://www.truegether.com/bulkupload.html" },
+  { label: "Bulk Upload using Inventory File", href: "/learn-more", page: "learn-more" },
   { label: "Buyer Protection",                 href: "https://www.truegether.com/buyerprotection.html" },
   { label: "Videos",                           href: "https://www.truegether.com/videos.html" },
   { label: "Contact Us",                       href: "/contact",   page: "contact" },
+  { label: "Press Coverage",                   href: "/press",     page: "press" },
   { label: "Privacy Policy",                   href: "https://www.truegether.com/privacypolicy.html" },
   { label: "Terms and Conditions",             href: "https://www.truegether.com/termsandconditions.html" },
   { label: "Seller Onboarding Processes",      href: "https://www.truegether.com/selleronboardingprocess.html" },
@@ -289,72 +291,49 @@ export default function HowItWorksPage({ onBack, onNavigate }: HowItWorksPagePro
   }
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-[#f8f8f6]">
 
-      {/* Breadcrumb */}
-      <nav
-        aria-label="Breadcrumb"
-        className="max-w-7xl mx-auto px-6 sm:px-10 pt-3 pb-0"
-        itemScope
-        itemType="https://schema.org/BreadcrumbList"
-      >
-        <ol className="flex items-center gap-1.5 text-[12px] text-gray-500" style={poppins}>
-          <li itemProp="itemListElement" itemScope itemType="https://schema.org/ListItem">
-            <a href="/" itemProp="item" className="hover:text-[#04352A] transition-colors"
-              onClick={(e) => { e.preventDefault(); onBack?.(); }}>
-              <span itemProp="name">Home</span>
-            </a>
-            <meta itemProp="position" content="1" />
-          </li>
-          <li aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-3 h-3 text-gray-400">
-              <polyline points="9 18 15 12 9 6" />
-            </svg>
-          </li>
-          <li itemProp="itemListElement" itemScope itemType="https://schema.org/ListItem">
-            <span itemProp="name" className="text-gray-900 font-medium" aria-current="page">How it works</span>
-            <meta itemProp="position" content="2" />
-            <link itemProp="item" href="https://www.truegether.com/howItWorks.html" />
-          </li>
-        </ol>
-      </nav>
+      <Breadcrumb
+        items={[
+          { label: "Home", href: "/", onClick: (e) => { e.preventDefault(); onBack?.(); } },
+          { label: "How it works" },
+        ]}
+      />
 
       {/* Page Body */}
-      <div className="max-w-7xl mx-auto px-6 sm:px-10 py-6">
-        <div className="flex gap-8 items-stretch">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        <div className="flex gap-6 items-start">
 
           {/* Left Sidebar Nav */}
           <aside className="hidden lg:block w-[200px] xl:w-[220px] shrink-0" aria-label="Page navigation">
-            <div className="bg-white border border-gray-200 rounded-2xl overflow-hidden shadow-sm h-full">
-              <nav aria-label="How it works page navigation">
-                <ul className="py-2">
-                  {NAV_LINKS.map((link) => (
+            <nav className="bg-white border border-gray-200 rounded-2xl p-3 shadow-sm sticky top-20">
+              <ul className="space-y-0.5">
+                {NAV_LINKS.map((link) => {
+                  const isExternal = link.href.startsWith("http");
+                  const isCurrent = "current" in link && link.current;
+                  return (
                     <li key={link.label}>
-                      {"current" in link && link.current ? (
-                        <span
-                          aria-current="page"
-                          className="flex items-center px-4 py-2 text-[13px] font-semibold"
-                          style={{ ...poppins, color: "#04352A", background: "#f0f7f5", borderLeft: "3px solid #04352A" }}
-                        >
-                          {link.label}
-                        </span>
-                      ) : (
-                        <a
-                          href={link.href}
-                          onClick={(e) => handleNavClick(e, link)}
-                          className="flex items-center px-4 py-2 text-[13px] text-gray-600 transition-colors hover:text-[#04352A] hover:bg-gray-50"
-                          style={{ ...poppins, borderLeft: "3px solid transparent" }}
-                          target={"page" in link && link.page ? undefined : "_blank"}
-                          rel={"page" in link && link.page ? undefined : "noopener noreferrer"}
-                        >
-                          {link.label}
-                        </a>
-                      )}
+                      <a
+                        href={link.href}
+                        onClick={!isExternal ? (e) => handleNavClick(e, link) : undefined}
+                        target={isExternal ? "_blank" : undefined}
+                        rel={isExternal ? "noopener noreferrer" : undefined}
+                        aria-current={isCurrent ? "page" : undefined}
+                        style={{
+                          ...poppins,
+                          ...(isCurrent ? { color: "#04352A", background: "#f0f7f5", borderLeft: "3px solid #04352A" } : {}),
+                        }}
+                        className={`flex items-center px-4 py-2 text-[13px] transition-colors hover:text-[#04352A] hover:bg-gray-50 rounded-lg ${
+                          isCurrent ? "font-semibold rounded-l-none text-[#04352A]" : "font-medium text-gray-600"
+                        }`}
+                      >
+                        {link.label}
+                      </a>
                     </li>
-                  ))}
-                </ul>
-              </nav>
-            </div>
+                  );
+                })}
+              </ul>
+            </nav>
           </aside>
 
           {/* Main Content */}
@@ -444,16 +423,6 @@ export default function HowItWorksPage({ onBack, onNavigate }: HowItWorksPagePro
                 ))}
               </div>
             </section>
-
-            {/* Stats Cards */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-              {STATS.map(({ value, label }) => (
-                <div key={label} className="bg-white border border-gray-200 rounded-2xl p-4 shadow-sm flex flex-col items-center gap-1">
-                  <span className="text-2xl font-extrabold text-[#10887a]" style={poppins}>{value}</span>
-                  <span className="text-[11px] text-gray-500 font-medium text-center" style={poppins}>{label}</span>
-                </div>
-              ))}
-            </div>
 
             {/* ── FAQ ─────────────────────────────────────────────────────────── */}
             <section aria-labelledby="faq-heading" className="bg-white border border-gray-200 rounded-2xl shadow-sm p-6">

@@ -34,7 +34,7 @@ function MobileHeader({
     >
       {/* Top utility bar — mobile */}
       <div className="flex items-center justify-end gap-0 border-b border-gray-100 bg-gray-50 px-3 py-1 text-[10px] text-gray-500">
-        <a href="https://www.truegether.com/sell.html" target="_blank" rel="noopener noreferrer"
+        <a href="/sell" onClick={nav("sell")}
           className="px-2 font-medium hover:text-[#04352A]">Sell</a>
         <span className="text-gray-300">|</span>
         <a href="/contact" onClick={nav("contact")}

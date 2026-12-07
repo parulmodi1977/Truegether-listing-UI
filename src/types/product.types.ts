@@ -1,6 +1,7 @@
 export interface BreadcrumbItem {
   label: string;
-  href: string;
+  href?: string;
+  onClick?: (e: React.MouseEvent) => void;
 }
 
 export interface TrustBarInfo {

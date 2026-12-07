@@ -1,4 +1,5 @@
 import { useSEO } from "@/hooks/useSEO";
+import Breadcrumb from "@/components/Breadcrumb/Breadcrumb";
 
 /* ── JSON-LD structured data ── */
 const SCHEMA = [
@@ -145,46 +146,14 @@ export default function PricingPage({ onBack: _onBack }: PricingPageProps) {
   });
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-[#f8f8f6]">
 
-      {/* Breadcrumb */}
-      <nav
-        aria-label="Breadcrumb"
-        className="max-w-7xl mx-auto px-6 sm:px-10 pt-3 pb-0"
-        itemScope
-        itemType="https://schema.org/BreadcrumbList"
-      >
-        <ol className="flex items-center gap-1.5 text-[12px] text-gray-500" style={{ fontFamily: "'Poppins', sans-serif" }}>
-          <li
-            itemProp="itemListElement"
-            itemScope
-            itemType="https://schema.org/ListItem"
-          >
-            <a
-              href="/"
-              itemProp="item"
-              className="hover:text-[#04352A] transition-colors"
-            >
-              <span itemProp="name">Home</span>
-            </a>
-            <meta itemProp="position" content="1" />
-          </li>
-          <li aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-3 h-3 text-gray-400" aria-hidden="true">
-              <polyline points="9 18 15 12 9 6" />
-            </svg>
-          </li>
-          <li
-            itemProp="itemListElement"
-            itemScope
-            itemType="https://schema.org/ListItem"
-          >
-            <span itemProp="name" className="text-gray-900 font-medium" aria-current="page">Pricing</span>
-            <meta itemProp="position" content="2" />
-            <link itemProp="item" href="https://www.truegether.com/pricing" />
-          </li>
-        </ol>
-      </nav>
+      <Breadcrumb
+        items={[
+          { label: "Home", href: "/", onClick: (e) => { e.preventDefault(); _onBack?.(); } },
+          { label: "Pricing" },
+        ]}
+      />
 
       {/* ══ HERO ══ */}
       <section
@@ -217,7 +186,7 @@ export default function PricingPage({ onBack: _onBack }: PricingPageProps) {
         </div>
 
         {/* Left text block — inside max-width container, image breaks out behind it */}
-        <div className="relative z-10 max-w-7xl mx-auto px-6 sm:px-10 min-h-[180px] flex items-center">
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-h-[180px] flex items-center">
           <div className="py-8 md:max-w-[46%]">
             <h1
               id="pricing-heading"
@@ -240,7 +209,7 @@ export default function PricingPage({ onBack: _onBack }: PricingPageProps) {
       {/* ══ PRICING CARDS ══ */}
       <main
         aria-label="Pricing plans"
-        className="max-w-7xl mx-auto px-6 sm:px-10 py-8"
+        className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8"
       >
         <div className="grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_minmax(0,1.65fr)] gap-5 items-stretch">
 

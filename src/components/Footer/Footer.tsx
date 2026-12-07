@@ -81,7 +81,7 @@ function Footer({ onNavigate }: FooterProps) {
         <div className="py-5 text-center">
           <h4 className="mb-3 text-xs font-bold text-gray-900 uppercase tracking-wide">Resources</h4>
           <div className="mx-auto flex max-w-4xl flex-wrap justify-center gap-x-0 gap-y-1 text-[11px] font-medium text-gray-500">
-            <a href="https://www.truegether.com/sell.html" target="_blank" rel="noopener noreferrer"
+            <a href="/sell" onClick={nav("sell")}
               className="px-1.5 hover:text-[#04352A] hover:underline transition-colors">Sell on TrueGether</a>
             <span className="text-gray-300">|</span>
             <a href="https://www.truegether.com/bestebayalternative.html" target="_blank" rel="noopener noreferrer"

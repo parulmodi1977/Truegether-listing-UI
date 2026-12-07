@@ -21,12 +21,17 @@ function Breadcrumb({ items = product.breadcrumb }: BreadcrumbProps) {
           {items.map((item, index) => {
             const isLast = index === lastIndex;
             return (
-              <li key={item.href} className="flex items-center gap-1.5" itemProp="itemListElement" itemScope itemType="https://schema.org/ListItem">
+              <li key={index} className="flex items-center gap-1.5" itemProp="itemListElement" itemScope itemType="https://schema.org/ListItem">
                 {isLast ? (
                   <span className="font-medium text-gray-900" aria-current="page" itemProp="name">{item.label}</span>
                 ) : (
                   <>
-                    <a href={item.href} itemProp="item" className="transition-colors hover:text-[#04352A]">
+                    <a
+                      href={item.href ?? "/"}
+                      itemProp="item"
+                      className="transition-colors hover:text-[#04352A]"
+                      onClick={item.onClick}
+                    >
                       <span itemProp="name">{item.label}</span>
                     </a>
                     <ChevronSep />
