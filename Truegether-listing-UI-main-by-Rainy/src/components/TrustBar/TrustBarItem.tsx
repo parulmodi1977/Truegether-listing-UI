@@ -8,7 +8,7 @@ interface TrustBarItemProps {
 
 function TrustBarItem({ icon, children, className = "" }: TrustBarItemProps) {
   return (
-    <div className={`flex items-center gap-1.5 text-[13px] text-gray-600 ${className}`}>
+    <div className={`flex shrink-0 items-center gap-1.5 text-[11px] text-gray-600 ${className}`}>
       {icon}
       <span>{children}</span>
     </div>

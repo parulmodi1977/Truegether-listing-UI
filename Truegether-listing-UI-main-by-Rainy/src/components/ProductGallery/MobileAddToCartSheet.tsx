@@ -40,14 +40,14 @@ function MobileAddToCartSheet({
       {/* Backdrop */}
       <div
         onClick={onClose}
-        className={`fixed inset-0 z-[998] bg-black/40 transition-opacity duration-300 lg:hidden ${
+        className={`fixed inset-0 z-[998] bg-black/40 transition-opacity duration-300 md:hidden ${
           isOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
         }`}
       />
 
       {/* Bottom Sheet */}
       <div
-        className={`fixed bottom-0 left-0 right-0 z-[999] bg-white rounded-t-2xl shadow-2xl transition-transform duration-300 ease-out lg:hidden ${
+        className={`fixed bottom-0 left-0 right-0 z-[999] bg-white rounded-t-2xl shadow-2xl transition-transform duration-300 ease-out md:hidden ${
           isOpen ? "translate-y-0" : "translate-y-full"
         }`}
       >
@@ -68,7 +68,7 @@ function MobileAddToCartSheet({
         <div className="px-5 pb-8 pt-2 flex flex-col gap-5">
           {/* Success Header */}
           <div className="flex flex-col items-center gap-2 pt-1">
-            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#04352A]">
+            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#10887a]">
               <Check size={20} className="text-white" strokeWidth={3} />
             </div>
             <div className="text-center">
@@ -126,7 +126,7 @@ function MobileAddToCartSheet({
             <button
               type="button"
               onClick={onViewCart}
-              className="h-12 rounded-xl bg-[#04352A] text-sm font-bold text-white transition-all hover:bg-[#032820] active:scale-[0.98] shadow-sm cursor-pointer flex items-center justify-center gap-2"
+              className="h-12 rounded-xl bg-[#10887a] text-sm font-bold text-white transition-all hover:bg-[#0d7368] active:scale-[0.98] shadow-sm cursor-pointer flex items-center justify-center gap-2"
             >
               <ShoppingCart size={15} />
               View Cart

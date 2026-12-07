@@ -1,43 +1,43 @@
-import { Share2, Heart } from "lucide-react";
+import { useState } from "react";
+import { Share2 } from "lucide-react";
 import { product } from "@/data/listing";
+import VariationSelector from "@/components/Variations/VariationSelector";
 
 function ProductInfo() {
-  const { title, price, oldPrice, discountPercent, priceApproxLabel } = product;
+  const { title, price, oldPrice, discountPercent, priceApproxLabel, variations } = product;
+  const [selected, setSelected] = useState<Record<string, string>>({});
+
+  function handleSelect(variationId: string, value: string) {
+    setSelected((prev) => ({ ...prev, [variationId]: value }));
+  }
 
   return (
     <div className="w-full">
-      <h1 className="text-lg font-bold leading-snug text-gray-900 sm:text-xl">
+      <h1 className="text-sm font-bold leading-snug text-gray-900 sm:text-base">
         {title}
       </h1>
 
-      <div className="mt-3 flex items-center justify-between gap-4">
+      <div className="mt-2 flex items-center justify-between gap-3">
         <div className="flex flex-wrap items-baseline gap-x-2">
-          <span className="text-2xl font-bold text-gray-900 sm:text-3xl">
+          <span className="text-xl font-bold text-gray-900 sm:text-2xl">
             ${price.toFixed(2)}
           </span>
         </div>
 
-        <div className="flex shrink-0 items-center gap-4 text-xs font-semibold text-gray-500">
+        <div className="flex shrink-0 items-center gap-3 text-xs font-semibold text-gray-500">
           <button
             type="button"
-            className="flex items-center gap-1.5 transition-colors hover:text-gray-700 cursor-pointer"
+            className="flex items-center gap-1 transition-colors hover:text-gray-700 cursor-pointer"
           >
-            <Share2 size={15} />
+            <Share2 size={13} />
             <span>Share</span>
-          </button>
-          <button
-            type="button"
-            className="flex items-center gap-1.5 transition-colors hover:text-gray-700 cursor-pointer"
-          >
-            <Heart size={15} />
-            <span>Save</span>
           </button>
         </div>
       </div>
 
-      <div className="mt-1 flex items-baseline gap-2">
+      <div className="mt-0.5 flex items-baseline gap-2">
         {oldPrice !== undefined && (
-          <span className="text-sm text-gray-400 line-through">
+          <span className="text-xs text-gray-400 line-through">
             ${oldPrice.toFixed(2)}
           </span>
         )}
@@ -50,7 +50,20 @@ function ProductInfo() {
       </div>
 
       {priceApproxLabel && (
-        <p className="mt-1 text-xs text-gray-400 font-medium">[~ {priceApproxLabel}]</p>
+        <p className="mt-0.5 text-xs text-gray-400 font-medium">[~ {priceApproxLabel}]</p>
+      )}
+
+      {variations && variations.length > 0 && (
+        <div className="mt-2 flex flex-col gap-2 border-t border-gray-100 pt-2">
+          {variations.map((variation) => (
+            <VariationSelector
+              key={variation.id}
+              variation={variation}
+              selected={selected[variation.id] ?? null}
+              onChange={(value) => handleSelect(variation.id, value)}
+            />
+          ))}
+        </div>
       )}
     </div>
   );

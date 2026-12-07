@@ -60,6 +60,11 @@ function MobileProductGallery({
                 alt={image.alt}
                 className="w-full h-full object-contain"
                 draggable={false}
+                fetchPriority={index === 0 ? "high" : "auto"}
+                loading={index === 0 ? "eager" : "lazy"}
+                decoding="async"
+                width="400"
+                height="400"
               />
             </button>
           ))}

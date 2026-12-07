@@ -64,7 +64,7 @@ function ItemSpecifications() {
           <button
             type="button"
             onClick={() => setExpanded((value) => !value)}
-            className="inline-flex h-11 min-w-40 items-center justify-center gap-2 rounded border border-emerald-900/40 bg-white px-8 text-sm font-semibold text-gray-900 transition-colors hover:border-emerald-900 hover:text-emerald-900"
+            className="inline-flex h-11 min-w-40 items-center justify-center gap-2 rounded border border-[#04352A]/40 bg-white px-8 text-sm font-semibold text-gray-900 transition-colors hover:border-[#04352A] hover:text-[#04352A]"
           >
             {expanded ? "View Less" : "View More"}
             {expanded ? <ChevronUp size={15} /> : <ChevronDown size={15} />}

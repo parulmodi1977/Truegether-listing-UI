@@ -28,7 +28,7 @@ function MobileStickyBuyNow({ onBuyNow }: MobileStickyBuyNowProps) {
   if (hidden) return null;
 
   return (
-    <div className="fixed bottom-[72px] left-4 right-4 z-50 bg-white border border-gray-200 rounded-[20px] p-4 shadow-[0_10px_30px_rgba(0,0,0,0.08)] flex items-center justify-between gap-3 lg:hidden">
+    <div className="fixed bottom-14 left-0 right-0 z-50 bg-white border-t border-gray-200 px-4 py-3 shadow-[0_-2px_8px_rgba(0,0,0,0.06)] flex items-center justify-between gap-3 md:hidden">
       <div className="flex flex-col">
         <div className="flex items-center gap-2">
           <span className="text-xl font-extrabold text-gray-900">${price.toFixed(2)}</span>
@@ -38,7 +38,7 @@ function MobileStickyBuyNow({ onBuyNow }: MobileStickyBuyNowProps) {
             </span>
           )}
         </div>
-        <div className="flex items-center gap-1.5 text-xs text-gray-400 mt-1 font-semibold">
+        <div className="flex items-center gap-1.5 text-xs text-gray-400 mt-0.5 font-semibold">
           {oldPrice && <span className="line-through">${oldPrice.toFixed(2)}</span>}
           <span>[~ {priceApproxLabel}]</span>
         </div>
@@ -47,7 +47,7 @@ function MobileStickyBuyNow({ onBuyNow }: MobileStickyBuyNowProps) {
       <button
         type="button"
         onClick={onBuyNow}
-        className="w-[140px] h-[46px] rounded-lg bg-[#04352A] text-sm font-bold text-white transition-all shadow-sm hover:bg-[#032820] active:scale-[0.98] cursor-pointer"
+        className="w-[140px] h-[44px] rounded-lg bg-[#10887a] text-sm font-bold text-white transition-all hover:bg-[#0d7368] active:scale-[0.98] cursor-pointer"
       >
         Buy Now
       </button>

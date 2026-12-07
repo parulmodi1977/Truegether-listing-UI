@@ -75,6 +75,41 @@ export const product: Product = {
     Antique: "No",
   },
 
+  variations: [
+    {
+      id: "color",
+      label: "Color",
+      required: true,
+      options: [
+        { value: "copper-gold", label: "Copper / Gold" },
+        { value: "chrome-silver", label: "Chrome / Silver" },
+        { value: "matte-black", label: "Matte Black" },
+      ],
+    },
+    {
+      id: "base",
+      label: "Base Style",
+      required: true,
+      options: [
+        { value: "marble", label: "Marble Base" },
+        { value: "wood", label: "Wood Base" },
+        { value: "metal", label: "Metal Base" },
+      ],
+    },
+    {
+      id: "size",
+      label: "Size",
+      required: true,
+      type: "dropdown",
+      options: [
+        { value: "small", label: "Small" },
+        { value: "medium", label: "Medium" },
+        { value: "large", label: "Large" },
+        { value: "xl", label: "Extra Large" },
+      ],
+    },
+  ],
+
   seller: {
     username: "hseeker64",
     avatar: "/images/seller-avatar.jpg",

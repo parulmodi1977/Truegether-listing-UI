@@ -2,7 +2,7 @@ import { Home, MessageCircle, Search, ShoppingBag, UserRound } from "lucide-reac
 
 function MobileBottomNav() {
   return (
-    <nav className="fixed bottom-0 left-0 right-0 z-50 border-t border-gray-200 bg-white shadow-[0_-2px_12px_rgba(0,0,0,0.08)] lg:hidden">
+    <nav className="fixed bottom-0 left-0 right-0 z-50 border-t border-gray-200 bg-white shadow-[0_-2px_12px_rgba(0,0,0,0.08)] md:hidden">
       <div className="relative grid h-14 grid-cols-4 items-center px-2">
         <a
           href="#"

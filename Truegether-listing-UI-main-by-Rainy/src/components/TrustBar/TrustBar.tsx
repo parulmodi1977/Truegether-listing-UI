@@ -11,21 +11,21 @@ function TrustBar({ trust = product.trustBar }: TrustBarProps) {
   return (
     <div className="border-b border-gray-100 bg-white">
       <div className="mx-auto max-w-[1280px] px-4 py-3 sm:px-6 lg:px-8">
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 divide-x divide-gray-200 sm:gap-x-6">
-          <TrustBarItem icon={<RotateCcw size={15} className="text-[#04352A]" />}>
+        <div className="flex items-center gap-x-3 divide-x divide-gray-200 overflow-x-auto">
+          <TrustBarItem icon={<RotateCcw size={13} className="text-[#04352A]" />}>
             {trust.returnsAccepted ? "Returns Accepted" : "No Returns"}
           </TrustBarItem>
 
-          <TrustBarItem className="pl-4 sm:pl-6" icon={<MessageCircle size={15} className="text-gray-500" />}>
+          <TrustBarItem className="pl-3" icon={<MessageCircle size={13} className="text-gray-500" />}>
             {trust.reviewCount.toLocaleString()} Reviews from Buyers
           </TrustBarItem>
 
-          <TrustBarItem className="pl-4 sm:pl-6" icon={<Star size={15} className="text-[#F5A623] fill-[#F5A623]" />}>
+          <TrustBarItem className="pl-3" icon={<Star size={13} className="text-[#F5A623] fill-[#F5A623]" />}>
             <span className="font-medium text-gray-700">{trust.rating.toFixed(1)}</span>{" "}
             Ratings
           </TrustBarItem>
 
-          <TrustBarItem className="pl-4 sm:pl-6" icon={<ShieldCheck size={15} className="text-[#04352A]" />}>
+          <TrustBarItem className="pl-3" icon={<ShieldCheck size={13} className="text-[#04352A]" />}>
             {trust.guaranteeText}
           </TrustBarItem>
         </div>
